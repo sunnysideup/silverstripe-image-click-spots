@@ -1,26 +1,27 @@
 <?php
 
-use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
-use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\AssetAdmin\Forms\UploadField;
-
-
 namespace Sunnysideup\ImageClickSpots\Extension;
 
+use SilverStripe\AssetAdmin\Forms\UploadField;
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Extension;
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\GridField\GridField;
+use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
+use Sunnysideup\ImageClickSpots\Model\DataPoint;
 
-class ImageClickSpotsExtension extends DataExtension
+class ImageClickSpotsExtension extends Extension
 {
     private static $has_one = [
         'DataPointImage' => Image::class,
     ];
 
     private static $has_many = [
-        'DataPoints' => DataPoints::class.'.Parent',
+        'DataPoints' => DataPoint::class . '.Parent',
     ];
 
-    public function getCMSFields()
+    public function updateCMSFields(FieldList $fields)
     {
-        $fields = parent::getCMSFields();
         $fields->addFieldsToTab(
             'Root.ImageWithDataPoints',
             [
@@ -32,11 +33,10 @@ class ImageClickSpotsExtension extends DataExtension
                 GridField::create(
                     'DataPoints',
                     'Data Points',
-                    $this->DataPoints(),
+                    $this->getOwner()->DataPoints(),
                     GridFieldConfig_RelationEditor::create()
                 )->setDescription('Please add as many datapoints as needed.'),
             ]
         );
-        return $fields;
     }
 }
