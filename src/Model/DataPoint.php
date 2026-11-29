@@ -1,6 +1,9 @@
 <?php
 
-namespace Sunnysideup\ImageClickSpots\Modeel;
+namespace Sunnysideup\ImageClickSpots\Model;
+
+use SilverStripe\ORM\DataObject;
+use Jonom\SilverStripeImageCoord\ImageCoordField;
 
 class DataPoint extends DataObject
 {

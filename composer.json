@@ -23,8 +23,7 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^4.0 || ^5.0",
-    "jonom/silverstripe-image-coord": "*"
+    "silverstripe/framework": "^6.0"
   },
   "extra": {
     "expose": [
@@ -35,5 +34,8 @@
     "psr-4": {
       "Sunnysideup\\ImageClickSpots\\": "src/"
     }
+  },
+  "suggest": {
+    "jonom/silverstripe-image-coord": "Removed by the Silverstripe 6 upgrade, not compatible yet (no-compatible-stable-release). Was * in require. Fix it by hand, then run: composer require jonom/silverstripe-image-coord:*"
   }
 }
