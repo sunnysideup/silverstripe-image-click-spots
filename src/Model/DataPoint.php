@@ -7,6 +7,8 @@ use Jonom\SilverStripeImageCoord\ImageCoordField;
 
 class DataPoint extends DataObject
 {
+    private static $table_name = 'DataPoint';
+
     private static $db = [
        'Title' => 'Varchar',
        'Description' => 'HTMLText',
